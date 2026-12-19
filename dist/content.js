@@ -143,7 +143,7 @@ window.HOMEPAGE.topics = (function () {
   var topic = {
     "title": "高维概率",
     "english": "HIGH-DIMENSIONAL PROBABILITY",
-    "description": "从随机投影与测度集中出发，理解高斯宽度、矩阵偏差不等式及其在降维与统计估计中的应用。",
+    "description": "神奇的高维空间",
     "url": "blog/probability/index.html",
     "notes": [
       {
