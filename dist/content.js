@@ -135,3 +135,26 @@ window.HOMEPAGE.topics = [
   ...(window.HOMEPAGE.topics || []).filter(t => t.title !== "优化")
 ];
 // --- END 优化专题 ---
+
+// --- BEGIN 高维概率专题：由 build_probability.py 生成，请勿手工改动 ---
+// 幂等插入：先移除同名项，再放到「优化」专题之后
+window.HOMEPAGE.topics = (function () {
+  var topics = (window.HOMEPAGE.topics || []).filter(t => t.title !== "高维概率");
+  var topic = {
+    "title": "高维概率",
+    "english": "HIGH-DIMENSIONAL PROBABILITY",
+    "description": "从随机投影与测度集中出发，理解高斯宽度、矩阵偏差不等式及其在降维与统计估计中的应用。",
+    "url": "blog/probability/index.html",
+    "notes": [
+      {
+        "title": "高维概率——从一个方向到所有方向",
+        "description": "从高斯随机投影中一个反直觉的实验出发，串联测度集中、高斯宽度、Talagrand 主测度定理与矩阵偏差不等式，看同一个工具如何回答降维、压缩感知与协方差估计中「需要多少维 / 多少样本」的问题。",
+        "url": "blog/high-dimensional-probability.html"
+      }
+    ]
+  };
+  var i = topics.findIndex(t => t.title === "优化");
+  topics.splice(i >= 0 ? i + 1 : topics.length, 0, topic);
+  return topics;
+})();
+// --- END 高维概率专题 ---
